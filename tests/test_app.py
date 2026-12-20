@@ -5,7 +5,7 @@ def test_app_renders_samples_without_an_api_key(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     at = AppTest.from_file("../app.py", default_timeout=60).run()
     assert not at.exception
-    assert at.title[0].value.startswith("🧾 Invoice Extractor")
+    assert at.title[0].value.startswith("Invoice Extractor")
     metrics = {m.label: m.value for m in at.metric}
     assert metrics["Documents"] == "6"
     assert metrics["Ready to post"] == "3"
